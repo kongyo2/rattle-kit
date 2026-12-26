@@ -60,6 +60,8 @@ common --show_progress_rate_limit=30
 END
 cd "$kit/rattle"
 bazel build --nobuild --keep_going //...
+cp -r "$root/test" "$work/test"
+(cd "$work/test" && bazel build --nobuild --override_module=rattle="$kit/rattle" //... && bazel clean --expunge)
 pack deps rattle-kit/kit rattle-kit/deps
 
 step "proofs of the logic and the standard library"

@@ -31,7 +31,6 @@ for name in rattle deps proofs; do
     tar -xzf "$dist/$name.tar.gz" -C "$work"
 done
 cp -r "$root/test" "$work/test"
-cp "$kit/rattle/MODULE.bazel.lock" "$work/test/"
 cd "$work/test"
 
 build
@@ -43,4 +42,7 @@ if build 2>&1 | tee "$work/wrong.log"; then
     exit 1
 fi
 grep -q "goal overflow" "$work/wrong.log"
+
+cd "$kit/rattle"
+bazel build --nobuild --curses=no --symlink_prefix=/ --repository_cache="$kit/deps/repository_cache" //library/... //examples/...
 echo "The archives work without a network, and a wrong program is rejected."
