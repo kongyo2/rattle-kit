@@ -1,0 +1,13 @@
+#[total]
+fn middle(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+    ensures { low ≤ result }
+    ensures { result ≤ high }
+{
+    low + (high - low) / 2
+}
+
+#[unconfined]
+fn main() {
+    println!("{} {}", middle(4_000_000_000, 4_000_000_010), doubling::double(21));
+}

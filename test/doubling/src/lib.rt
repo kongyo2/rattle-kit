@@ -1,0 +1,14 @@
+unsafe extern "C" {
+    #[total]
+    safe fn double_u32(x: u32) -> u32
+        requires { x < 2 ^ 31 }
+        ensures { result ≡ x * 2 };
+}
+
+#[total]
+pub fn double(x: u32) -> u32
+    requires { x < 2 ^ 31 }
+    ensures { result ≡ x * 2 }
+{
+    double_u32(x)
+}

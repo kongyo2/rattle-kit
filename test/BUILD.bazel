@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "program",
+    axioms = ["doubling"],
+    cc_deps = [],
+    deps = [
+        "//doubling",
+        "@rattle//library/std",
+    ],
+)

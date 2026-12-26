@@ -1,0 +1,13 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+cc_library(
+    name = "doubling_c",
+    srcs = ["doubling.c"],
+)
+
+rattle_library(
+    name = "doubling",
+    cc_deps = [":doubling_c"],
+    visibility = ["//visibility:public"],
+)

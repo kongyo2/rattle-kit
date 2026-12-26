@@ -1,0 +1,87 @@
+rattle-kit
+
+An unofficial, noncommercial redistribution of Rattle and of what it needs to
+build. Neither Anthropic PBC nor any other project named here made or endorses it.
+
+The files of this repository are under the Apache License 2.0, in LICENSE, but for
+those in third_party, which are under the licenses that they state. The toolchain in
+test/MODULE.bazel is from Rattle's rattle/MODULE.bazel, without its ARM archives.
+
+A release has the three archives below. Each has a copy of this file, LICENSE and
+third_party, in rattle-kit/kit.
+
+
+rattle.tar.gz
+
+Rattle and AnTT. Copyright 2026 Anthropic PBC. Apache License 2.0.
+https://github.com/anthropics/rattle, commit 3237c1496bb7566637d2bacf51c67d8c984d4e56
+
+The source is that commit's, unmodified. Its NOTICE, and the files that this one
+names, have the notices for the work of others.
+
+One file is added: rattle/build/rattle, the compiler. Others built it from that source
+(https://github.com/irhamuba/rattle-prebuilt), and this project checks its SHA-256:
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+Beside Rattle and AnTT, it contains parts of these:
+
+- musl. MIT, in third_party/musl/COPYRIGHT.
+- zmij 1.0.23, by David Tolnay. MIT, in third_party/zmij/LICENSE-MIT.
+- Rust's standard library and the crates in it, such as addr2line, gimli, hashbrown,
+  miniz_oxide and rustc-demangle, and the crates itoa, libc, num-bigint, num-integer,
+  num-traits, serde_core and serde_json. Each may be used under the Apache License
+  2.0, and is here.
+- memchr. Unlicense.
+- LLVM's libunwind. Apache License 2.0 with LLVM's exceptions.
+
+
+proofs.tar.gz
+
+What Rattle's compiler wrote when it checked the proofs of Rattle's logic and
+standard library, from the files of rattle.tar.gz. Copyright 2026 Anthropic PBC.
+Apache License 2.0. Rattle's LICENSE and NOTICE are in the archive too.
+
+
+deps.tar.gz
+
+Files of other projects, all unmodified.
+
+deps/bazel is Bazel 9.3.1, by the Bazel Authors. Apache License 2.0.
+https://github.com/bazelbuild/bazel
+`deps/bazel license` prints the licenses of all that it contains.
+
+One of those parts is Azul Zulu 25.32+17, a build of OpenJDK 25.0.2, under the GNU
+General Public License version 2 with the Classpath Exception. The executable is also
+a zip archive, which has these texts in embedded_tools/jdk/legal, and Azul's offer of
+the source code in embedded_tools/jdk/readme.txt:
+
+  For a period of three years from the date of your receipt of this software, Azul
+  will provide upon request, a complete machine readable copy of the source code for
+  such portions based on OpenJDK on a medium customarily used for software
+  interchange for a charge no more than the cost of physically performing source
+  distribution.
+
+  Please email azul_openjdk@azul.com for further information.
+
+  Include this version code in your email:
+  Zulu 25.32+17 13e89539-5221-46fe-80a0-c730f624345c
+
+deps/repository_cache has what Bazel would download, each file in a folder that is
+named after its SHA-256. The archives have their own licenses inside.
+
+- Rust's nightly toolchain of 2026-08-15, from https://static.rust-lang.org. MIT or
+  Apache License 2.0, and for LLVM's tools the Apache License 2.0 with LLVM's
+  exceptions. The COPYRIGHT files in the archives list the rest.
+- The files of the Bazel Central Registry (https://registry.bazel.build) on Rattle's
+  modules, and the archives of apple_support 2.5.2, bazel_features 1.50.0,
+  bazel_skylib 1.9.0, package_metadata 0.0.3, platforms 1.1.0, protobuf 33.4,
+  rules_cc 0.2.18, rules_java 9.1.0, rules_kotlin 1.9.6, rules_license 1.0.0,
+  rules_python 1.7.0, rules_rust 0.74.0, rules_shell 0.8.0 and rules_swift 3.1.2.
+  BSD-3-Clause for protobuf, and Apache License 2.0 for the others. The archive of
+  rules_kotlin (https://github.com/bazelbuild/rules_kotlin) has no copy of its
+  license, which is the text in LICENSE. Its jars also contain parts of other
+  projects, such as Kotlin, protobuf, Gson, ASM, Apache Ant and Maven, and Eclipse
+  Sisu, which is under the Eclipse Public License and has its source at
+  https://github.com/eclipse-sisu/sisu-project.
+- The crates autocfg, cc, find-msvc-tools, itoa, libc, libmimalloc-sys, memchr,
+  mimalloc, num-bigint, num-integer, num-traits, serde_core, serde_json, shlex,
+  tinyjson and zmij, from https://crates.io. MIT, or a choice of licenses with MIT.
